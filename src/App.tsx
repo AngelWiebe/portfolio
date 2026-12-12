@@ -12,6 +12,8 @@ import ExperienceModal from "./components/ExperienceModal";
 import type ExperienceEntry from "./types/experience";
 import { toolkit } from "./toolkit";
 
+const highlighter = "https://github.com/HichamELBSI/react-native-body-highlighter";
+
 function App() {
   const { t } = useTranslation();
   const [selectedExperience, setSelectedExperience] =
@@ -95,6 +97,28 @@ function App() {
             <p>{t("portfolio.experience_intro")}</p>
           </div>
           <div className="role-list">{roles.map(renderEntry)}</div>
+        </section>
+        <section id="contributions" className="contributions-section page-width" aria-labelledby="contributions-heading">
+          <div className="section-heading">
+            <h2 id="contributions-heading">{t("contributions.heading")}</h2>
+            <p><a href={highlighter}>HichamELBSI/react-native-body-highlighter</a></p>
+          </div>
+          <ul className="other-projects contributions-list" role="list">
+            <li className="project entry-content">
+              <h3>{t("contributions.abductors_title")}</h3>
+              <p className="entry-summary">{t("contributions.abductors_details")}</p>
+              <a className="entry-action" href={`${highlighter}/pull/115`}>{t("contributions.abductors_pr")}</a>
+            </li>
+            <li className="project entry-content">
+              <h3>{t("contributions.render_title")}</h3>
+              <p className="entry-summary">{t("contributions.render_details")}</p>
+              <p className="entry-summary">{t("contributions.render_testing")}</p>
+              <div className="contribution-links">
+                <a className="entry-action" href={`${highlighter}/issues/73`}>{t("contributions.render_issue")}</a>
+                <a className="entry-action" href={`${highlighter}/pull/116`}>{t("contributions.render_pr")}</a>
+              </div>
+            </li>
+          </ul>
         </section>
       </main>
 

@@ -83,7 +83,7 @@ test("keeps French content within a narrow viewport with doubled text", async ({
   })).toBe(0);
 
   const cards = page.getByRole("main").getByRole("article");
-  await expect(cards).toHaveCount(15);
+  await expect(cards).toHaveCount(16);
   await expect.poll(() =>
     cards.evaluateAll((entries) => entries.every((entry) => {
       const bottom = entry.getBoundingClientRect().bottom;

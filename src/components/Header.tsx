@@ -66,6 +66,7 @@ const Header = () => {
         <nav className="site-nav" aria-label={t("portfolio.navigation")}>
           <a href="#work">{t("portfolio.nav_work")}</a>
           <a href="#experience">{t("experience")}</a>
+          <a href="#contributions">{t("contributions.nav")}</a>
           <a href="#contact">{t("portfolio.contact")}</a>
         </nav>
 

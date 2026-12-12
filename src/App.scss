@@ -292,7 +292,7 @@ main {
 
 $section-text-inset: clamp(.75rem, 1.5vw, 1.25rem);
 
-.work-section, .experience-section { border-top: 1px solid $line; }
+.work-section, .experience-section, .contributions-section { border-top: 1px solid $line; }
 
 .work-section { padding-block: $section-divider-gap; }
 .experience-section { padding-block: ($section-divider-gap + $section-surface-spread) 3.65rem; }
@@ -315,11 +315,16 @@ $section-text-inset: clamp(.75rem, 1.5vw, 1.25rem);
   p { margin: .55rem 0 0; color: $muted; }
 }
 
-.work-section .section-heading {
+.work-section .section-heading, .contributions-section .section-heading {
   padding: .6rem $section-text-inset;
   border-radius: .9rem;
   box-shadow: none;
 }
+
+.contributions-section { padding-block: $section-divider-gap 3.65rem; }
+.contributions-list { margin: 0; padding: 0; list-style: none; }
+.contribution-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.contributions-list .entry-action { width: fit-content; min-block-size: 24px; }
 
 .featured-grid, .other-projects {
   display: grid;
@@ -527,6 +532,7 @@ $section-text-inset: clamp(.75rem, 1.5vw, 1.25rem);
 
   .focus-panel dl > div { padding-block: .45rem 0; }
   .work-section { padding-block: $section-divider-gap-mobile; }
+  .contributions-section { padding-block: $section-divider-gap-mobile 2.5rem; }
   .experience-section { padding-block: ($section-divider-gap-mobile + $section-surface-spread) 2.5rem; }
 
   .role .entry-content {

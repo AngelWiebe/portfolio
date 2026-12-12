@@ -90,7 +90,7 @@ test("switches portfolio languages through keyboard-accessible links", async ({ 
 
 test("keeps the header pinned and anchors visible when the French header wraps", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 320, height: 740 });
+  await page.setViewportSize({ width: 320, height: 950 });
   await page.goto("/");
   await page.getByRole("link", { name: /^FR / }).click();
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });

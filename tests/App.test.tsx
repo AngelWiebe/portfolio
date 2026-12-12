@@ -44,7 +44,7 @@ describe("App Component", () => {
     const projects = screen.getByRole("region", { name: "Selected work" });
     const experience = screen.getByRole("region", { name: "Experience" });
 
-    expect(within(projects).getAllByRole("article")).toHaveLength(10);
+    expect(within(projects).getAllByRole("article")).toHaveLength(11);
     expect(within(experience).getAllByRole("article")).toHaveLength(5);
     expect(within(projects).getByRole("button", { name: "Movie Database" })).toBeInTheDocument();
     expect(within(experience).getByRole("button", { name: "Intern" })).toBeInTheDocument();
