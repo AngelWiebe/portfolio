@@ -16,7 +16,7 @@ const projectLinks = {
   },
   charmedCode: {
     git_link: "https://github.com/AngelWiebe/charmed-code",
-    site: "https://angelwiebe.github.io/charmed-code/",
+    site: "https://charmedcode.ca/",
   },
   dlr: {
     git_link: "https://github.com/AngelWiebe/dlr-consulting",

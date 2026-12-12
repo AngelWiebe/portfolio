@@ -74,7 +74,7 @@ describe("App Component", () => {
   test.each([
     ["DLR Consulting Ltd.", "https://dlrconsulting.ca/", "https://github.com/AngelWiebe/dlr-consulting"],
     ["True Depth Capital", "https://angelwiebe.github.io/true-depth-capital/", "https://github.com/AngelWiebe/true-depth-capital"],
-    ["Charmed Code", "https://angelwiebe.github.io/charmed-code/", "https://github.com/AngelWiebe/charmed-code"],
+    ["Charmed Code", "https://charmedcode.ca/", "https://github.com/AngelWiebe/charmed-code"],
   ])("links %s to its live website and source", async (name, url, source) => {
     const user = userEvent.setup();
     const projects = within(screen.getByRole("region", { name: "Selected work" }));

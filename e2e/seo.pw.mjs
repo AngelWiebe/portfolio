@@ -26,7 +26,7 @@ test("serves portfolio content and search metadata without JavaScript", async ({
   );
   await expect(page.getByRole("link", { name: "Charmed Code" })).toHaveAttribute(
     "href",
-    "https://angelwiebe.github.io/charmed-code/",
+    "https://charmedcode.ca/",
   );
 
   const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
