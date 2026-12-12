@@ -112,7 +112,6 @@ function App() {
             <li className="project entry-content">
               <h3>{t("contributions.render_title")}</h3>
               <p className="entry-summary">{t("contributions.render_details")}</p>
-              <p className="entry-summary">{t("contributions.render_testing")}</p>
               <div className="contribution-links">
                 <a className="entry-action" href={`${highlighter}/issues/73`}>{t("contributions.render_issue")}</a>
                 <a className="entry-action" href={`${highlighter}/pull/116`}>{t("contributions.render_pr")}</a>
