@@ -27,6 +27,7 @@ test("downloads the built résumé for each language", async ({ page }) => {
     ]);
 
     expect(new URL(download.url()).pathname).toMatch(path);
+    expect(download.suggestedFilename()).toBe("AngelWiebeResume.pdf");
     const file = await open(await download.path());
     try {
       const signature = Buffer.alloc(5);

@@ -93,7 +93,7 @@ const Header = () => {
           >
             {isDark ? <LightModeOutlinedIcon fontSize="small" /> : <DarkModeOutlinedIcon fontSize="small" />}
           </button>
-          <a className="button button-outline resume-link" href={language === "fr" ? frPdf : enPdf} download="resume.pdf">
+          <a className="button button-outline resume-link" href={language === "fr" ? frPdf : enPdf} download="AngelWiebeResume.pdf">
             <DownloadOutlinedIcon fontSize="inherit" />
             {t("download")}
           </a>
