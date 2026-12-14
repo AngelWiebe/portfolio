@@ -1,5 +1,5 @@
-import { open } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { open } from "node:fs/promises";
 
 test("downloads the built résumé for each language", async ({ page }) => {
   await page.goto("/");
@@ -8,12 +8,12 @@ test("downloads the built résumé for each language", async ({ page }) => {
     {
       language: "en",
       label: "Download Resume",
-      path: /\/assets\/Resume\d+-[^/]+\.pdf$/,
+      path: /\/assets\/Resume-[^/]+\.pdf$/,
     },
     {
       language: "fr",
       label: "Télécharger le CV",
-      path: /\/assets\/ResumeFR\d+-[^/]+\.pdf$/,
+      path: /\/assets\/ResumeFR-[^/]+\.pdf$/,
     },
   ]) {
     if (language === "fr") {
@@ -38,9 +38,14 @@ test("downloads the built résumé for each language", async ({ page }) => {
   }
 });
 
-test("restores keyboard focus from the preview to the details and card", async ({ page }) => {
+test("restores keyboard focus from the preview to the details and card", async ({
+  page,
+}) => {
   await page.goto("/");
-  const card = page.getByRole("button", { name: "Virtual Resume", exact: true });
+  const card = page.getByRole("button", {
+    name: "Virtual Resume",
+    exact: true,
+  });
 
   await card.focus();
   await page.keyboard.press("Enter");
@@ -52,7 +57,9 @@ test("restores keyboard focus from the preview to the details and card", async (
 
   await previewButton.focus();
   await page.keyboard.press("Enter");
-  const preview = page.getByRole("dialog", { name: "Watch the project preview video" });
+  const preview = page.getByRole("dialog", {
+    name: "Watch the project preview video",
+  });
   await expect(preview.getByTestId("video")).toBeVisible();
 
   await page.keyboard.press("Escape");
@@ -63,7 +70,9 @@ test("restores keyboard focus from the preview to the details and card", async (
   await expect(card).toBeFocused();
 });
 
-test("keeps French content within a narrow viewport with doubled text", async ({ page }) => {
+test("keeps French content within a narrow viewport with doubled text", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/");
   await page.getByRole("link", { name: /^FR / }).click();
@@ -72,29 +81,42 @@ test("keeps French content within a narrow viewport with doubled text", async ({
   await page.evaluate(() => document.fonts.ready);
 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => {
-    const viewportWidth = document.documentElement.clientWidth;
-    const overflow = document.documentElement.scrollWidth - viewportWidth;
-    if (overflow <= 0) return 0;
-    const overflowingElements = [...document.querySelectorAll("body *")]
-      .filter((element) => element.getBoundingClientRect().right > viewportWidth + 1)
-      .map((element) => element.getAttribute("class") || element.tagName);
-    return { overflow, overflowingElements };
-  })).toBe(0);
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const viewportWidth = document.documentElement.clientWidth;
+        const overflow = document.documentElement.scrollWidth - viewportWidth;
+        if (overflow <= 0) return 0;
+        const overflowingElements = [...document.querySelectorAll("body *")]
+          .filter(
+            (element) =>
+              element.getBoundingClientRect().right > viewportWidth + 1,
+          )
+          .map((element) => element.getAttribute("class") || element.tagName);
+        return { overflow, overflowingElements };
+      }),
+    )
+    .toBe(0);
 
   const cards = page.getByRole("main").getByRole("article");
   await expect(cards).toHaveCount(16);
-  await expect.poll(() =>
-    cards.evaluateAll((entries) => entries.every((entry) => {
-      const bottom = entry.getBoundingClientRect().bottom;
-      return [...entry.querySelectorAll("p")].every(
-        (paragraph) => paragraph.getBoundingClientRect().bottom <= bottom,
-      );
-    })),
-  ).toBe(true);
+  await expect
+    .poll(() =>
+      cards.evaluateAll((entries) =>
+        entries.every((entry) => {
+          const bottom = entry.getBoundingClientRect().bottom;
+          return [...entry.querySelectorAll("p")].every(
+            (paragraph) => paragraph.getBoundingClientRect().bottom <= bottom,
+          );
+        }),
+      ),
+    )
+    .toBe(true);
 });
 
-test("shows the original French résumé extract in the mobile work dialog", async ({ page }) => {
+test("shows the original French résumé extract in the mobile work dialog", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/");
   await page.getByRole("link", { name: /^FR / }).click();
@@ -106,8 +128,12 @@ test("shows the original French résumé extract in the mobile work dialog", asy
     .filter({ hasText: "Contractuel" });
   await contractor.getByRole("button").click();
 
-  const dialog = page.getByRole("dialog", { name: "Développeuse full stack (travailleuse autonome)" });
-  await expect(dialog.getByRole("heading", { name: /^Client : Topstep/ })).toBeVisible();
+  const dialog = page.getByRole("dialog", {
+    name: "Développeuse full stack (travailleuse autonome)",
+  });
+  await expect(
+    dialog.getByRole("heading", { name: /^Client : Topstep/ }),
+  ).toBeVisible();
   await expect(dialog.getByRole("listitem")).toHaveCount(5);
   const scrollRegion = dialog.getByRole("region", {
     name: "Développeuse full stack (travailleuse autonome)",
@@ -116,7 +142,8 @@ test("shows the original French résumé extract in the mobile work dialog", asy
   await scrollRegion.focus();
   await expect(scrollRegion).toBeFocused();
   await page.keyboard.press("PageDown");
-  await expect.poll(() => scrollRegion.evaluate((element) => element.scrollTop))
+  await expect
+    .poll(() => scrollRegion.evaluate((element) => element.scrollTop))
     .toBeGreaterThan(0);
   await expect(dialog.getByText(/Environnement technique/)).toBeVisible();
   await dialog.getByRole("button", { name: "Fermer" }).click();

@@ -5,8 +5,8 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import enPdf from "../assets/Resume2026.pdf";
-import frPdf from "../assets/ResumeFR2026.pdf";
+import enPdf from "../assets/Resume.pdf";
+import frPdf from "../assets/ResumeFR.pdf";
 
 const minimumContentHeight = 120;
 
