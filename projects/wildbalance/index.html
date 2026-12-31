@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="/theme-preference.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WildBalance | Forest stewardship game | Angel Wiebe</title>
+    <meta name="description" content="WildBalance is a 3D forest stewardship game built in Godot with a Go ecosystem simulation." />
+    <link rel="canonical" href="https://angelwiebe.ca/projects/wildbalance/" />
+    <link rel="alternate" hreflang="en" href="https://angelwiebe.ca/projects/wildbalance/" />
+    <link rel="alternate" hreflang="fr" href="https://angelwiebe.ca/fr/projects/wildbalance/" />
+    <link rel="alternate" hreflang="x-default" href="https://angelwiebe.ca/projects/wildbalance/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://angelwiebe.ca/projects/wildbalance/" />
+    <meta property="og:title" content="WildBalance | Forest stewardship game | Angel Wiebe" />
+    <meta property="og:description" content="WildBalance is a 3D forest stewardship game built in Godot with a Go ecosystem simulation." />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:locale:alternate" content="fr_CA" />
+    <meta property="og:image" content="https://angelwiebe.ca/icon.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <script type="module" crossorigin src="/assets/i18n-zdUdP3JF.js"></script>
+    <script type="module" crossorigin src="/assets/project-page-C7gO7GN6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/i18n-NUntGhdn.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div id="project-header" data-project-slug="wildbalance">
+      <header class="site-header">
+        <div class="header-inner page-width">
+          <a href="/" class="wordmark"><span class="monogram" aria-hidden="true">AW</span> Angel Wiebe</a>
+          <nav class="site-nav" aria-label="Project navigation"><a href="/fr/projects/wildbalance/" lang="fr" hreflang="fr">Français</a></nav>
+        </div>
+      </header>
+    </div>
+    <main id="main" class="case-study" tabindex="-1">
+      <article class="page-width case-study-content">
+        <div class="hero-copy case-study-intro">
+          <a href="/#work">Back to projects</a>
+          <p class="entry-date">2026</p>
+          <h1>WildBalance</h1>
+          <p>WildBalance is a 3D forest stewardship game built in Godot with a Go ecosystem simulation.</p>
+          <div class="case-study-links">
+            <a class="button button-outline" href="https://github.com/AngelWiebe/wildbalance" aria-label="Source on GitHub" title="Source on GitHub">
+              <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><use href="/project-link-icons.svg#github" /></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project case-study-details">
+          <h2>My role</h2>
+          <p>I designed and built WildBalance end to end, including the Godot game client, the Go simulation, and the rules for seasonal play.</p>
+          <h2>Making ecosystem trade-offs visible</h2>
+          <p>I designed the game so each stewardship decision has consequences the player can observe. Too many deer can deplete the meadows, while too much predator pressure can collapse the herd. Reseeding helps restore forage, but the player has a limited supply each season.</p>
+          <h2>Technical decision</h2>
+          <p>I put the ecosystem rules in the Go simulation and used WebSockets to send updates to Godot. This kept the simulation logic separate from the 3D presentation and player controls.</p>
+          <p>The Go server sends snapshots to Godot ten times per second. Godot presents the forest, animals, and controls, while Go runs the animal behavior and seasonal rules.</p>
+          <p>A summer drought slows meadow recovery and gives the player a reason to adjust herd targets or save reseeds for the weakest meadows. I added in-game advice and end-of-season recaps so players can see what affected the balance and adjust their next decisions.</p>
+          <h2>What I built</h2>
+          <p>The playable build lets players manage deer, wolves, and meadow health through four seasons, with events such as summer drought affecting the ecosystem.</p>
+          <h2>Tech stack</h2>
+          <p>Godot · GDScript · Go · WebSockets (Gorilla)</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

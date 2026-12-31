@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="/theme-preference.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Charmed Code | Web design studio website | Angel Wiebe</title>
+    <meta name="description" content="Charmed Code is the website for an Alberta web design and development studio." />
+    <link rel="canonical" href="https://angelwiebe.ca/projects/charmed-code/" />
+    <link rel="alternate" hreflang="en" href="https://angelwiebe.ca/projects/charmed-code/" />
+    <link rel="alternate" hreflang="fr" href="https://angelwiebe.ca/fr/projects/charmed-code/" />
+    <link rel="alternate" hreflang="x-default" href="https://angelwiebe.ca/projects/charmed-code/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://angelwiebe.ca/projects/charmed-code/" />
+    <meta property="og:title" content="Charmed Code | Web design studio website | Angel Wiebe" />
+    <meta property="og:description" content="Charmed Code is the website for an Alberta web design and development studio." />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:locale:alternate" content="fr_CA" />
+    <meta property="og:image" content="https://angelwiebe.ca/icon.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <script type="module" crossorigin src="/assets/i18n-zdUdP3JF.js"></script>
+    <script type="module" crossorigin src="/assets/project-page-C7gO7GN6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/i18n-NUntGhdn.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div id="project-header" data-project-slug="charmed-code">
+      <header class="site-header">
+        <div class="header-inner page-width">
+          <a href="/" class="wordmark"><span class="monogram" aria-hidden="true">AW</span> Angel Wiebe</a>
+          <nav class="site-nav" aria-label="Project navigation"><a href="/fr/projects/charmed-code/" lang="fr" hreflang="fr">Français</a></nav>
+        </div>
+      </header>
+    </div>
+    <main id="main" class="case-study" tabindex="-1">
+      <article class="page-width case-study-content">
+        <div class="hero-copy case-study-intro">
+          <a href="/#work">Back to projects</a>
+          <p class="entry-date">2026</p>
+          <h1>Charmed Code</h1>
+          <p>Charmed Code is the website for an Alberta web design and development studio.</p>
+          <div class="case-study-links">
+            <a class="button button-outline" href="https://github.com/AngelWiebe/charmed-code" aria-label="Source on GitHub" title="Source on GitHub">
+              <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><use href="/project-link-icons.svg#github" /></svg>
+            </a>
+            <a class="button button-outline" href="https://charmedcode.ca/" aria-label="Visit Charmed Code" title="Visit Charmed Code">
+              <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><use href="/project-link-icons.svg#website" /></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project case-study-details">
+          <h2>My role</h2>
+          <p>I designed, built, and deployed the Charmed Code website, including its bilingual content and project inquiry flow.</p>
+          <h2>From browsing to an inquiry</h2>
+          <p>I designed the site around the questions a prospective client would bring: what services are available, what has the studio built, and how do I start a conversation? I organized the page so visitors can review services, projects, and testimonials before using the inquiry form.</p>
+          <h2>Technical decision</h2>
+          <p>I chose a static Vite build for the site and used Formspree to handle form submissions. The form preserves what visitors typed if a submission fails.</p>
+          <p>I prerendered separate English and Canadian French pages so the copy, project links, and language switcher are available as soon as the HTML loads. React handles the interactive elements, and the scroll animations respect reduced-motion preferences.</p>
+          <p>For the inquiry form, I validate fields before sending, show confirmation after Formspree accepts the request, and retain the draft if submission fails. Browser tests exercise validation, retry, and timeout with mocked requests.</p>
+          <h2>What I built</h2>
+          <p>The live site presents the studio’s services and selected work in English and French and lets prospective clients send project inquiries.</p>
+          <h2>Tech stack</h2>
+          <p>React · JavaScript · CSS · Vite · GSAP · Formspree · Playwright · GitHub Pages</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

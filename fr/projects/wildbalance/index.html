@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="/theme-preference.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WildBalance | Jeu de gestion forestière | Angel Wiebe</title>
+    <meta name="description" content="WildBalance est un jeu de gestion forestière en 3D créé avec Godot et une simulation d’écosystème en Go." />
+    <link rel="canonical" href="https://angelwiebe.ca/fr/projects/wildbalance/" />
+    <link rel="alternate" hreflang="en" href="https://angelwiebe.ca/projects/wildbalance/" />
+    <link rel="alternate" hreflang="fr" href="https://angelwiebe.ca/fr/projects/wildbalance/" />
+    <link rel="alternate" hreflang="x-default" href="https://angelwiebe.ca/projects/wildbalance/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://angelwiebe.ca/fr/projects/wildbalance/" />
+    <meta property="og:title" content="WildBalance | Jeu de gestion forestière | Angel Wiebe" />
+    <meta property="og:description" content="WildBalance est un jeu de gestion forestière en 3D créé avec Godot et une simulation d’écosystème en Go." />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:locale:alternate" content="en_CA" />
+    <meta property="og:image" content="https://angelwiebe.ca/icon.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <script type="module" crossorigin src="/assets/i18n-zdUdP3JF.js"></script>
+    <script type="module" crossorigin src="/assets/project-page-C7gO7GN6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/i18n-NUntGhdn.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+    <div id="project-header" data-project-slug="wildbalance">
+      <header class="site-header">
+        <div class="header-inner page-width">
+          <a href="/fr/" class="wordmark"><span class="monogram" aria-hidden="true">AW</span> Angel Wiebe</a>
+          <nav class="site-nav" aria-label="Navigation du projet"><a href="/projects/wildbalance/" lang="en" hreflang="en">English</a></nav>
+        </div>
+      </header>
+    </div>
+    <main id="main" class="case-study" tabindex="-1">
+      <article class="page-width case-study-content">
+        <div class="hero-copy case-study-intro">
+          <a href="/fr/#work">Retour aux projets</a>
+          <p class="entry-date">2026</p>
+          <h1>WildBalance</h1>
+          <p>WildBalance est un jeu de gestion forestière en 3D créé avec Godot et une simulation d’écosystème en Go.</p>
+          <div class="case-study-links">
+            <a class="button button-outline" href="https://github.com/AngelWiebe/wildbalance" aria-label="Code source sur GitHub" title="Code source sur GitHub">
+              <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><use href="/project-link-icons.svg#github" /></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project case-study-details">
+          <h2>Mon rôle</h2>
+          <p>J’ai conçu et développé WildBalance de bout en bout, du client Godot et de la simulation Go jusqu’aux règles saisonnières du jeu.</p>
+          <h2>Rendre visibles les effets des décisions</h2>
+          <p>J’ai conçu le jeu pour que les joueurs puissent observer les conséquences de leurs décisions. Un troupeau trop nombreux épuise les prairies, tandis qu’une pression excessive des prédateurs peut décimer le troupeau. Le réensemencement aide à restaurer le fourrage, mais les semences sont limitées chaque saison.</p>
+          <h2>Choix technique</h2>
+          <p>J’ai placé les règles de l’écosystème dans la simulation Go, qui transmet ses mises à jour à Godot par WebSocket. La logique de simulation est ainsi séparée de l’affichage 3D et des commandes du jeu.</p>
+          <p>Le serveur Go transmet dix instantanés par seconde à Godot. Godot affiche la forêt, les animaux et les commandes, tandis que Go gère le comportement des animaux et les règles saisonnières.</p>
+          <p>La sécheresse estivale ralentit la régénération des prairies. Les joueurs peuvent réduire la taille cible du troupeau ou réserver les semences aux prairies les plus fragiles. J’ai ajouté des conseils et des bilans de fin de saison pour expliquer les changements d’équilibre et aider les joueurs à adapter leurs décisions.</p>
+          <h2>Résultat</h2>
+          <p>La version jouable permet de gérer les cerfs, les loups et la santé des prairies au fil de quatre saisons. Des événements comme la sécheresse estivale modifient l’écosystème.</p>
+          <h2>Technologies</h2>
+          <p>Godot · GDScript · Go · WebSockets (Gorilla)</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
