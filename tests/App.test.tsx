@@ -61,20 +61,16 @@ describe("App Component", () => {
     expect(work.getByRole("button", { name: "Google Map Example" })).toBeInTheDocument();
   });
 
-  test("links WildBalance to its source repository", async () => {
-    const user = userEvent.setup();
-    await user.click(screen.getByRole("button", { name: "WildBalance" }));
-    const dialog = within(screen.getByRole("dialog", { name: "WildBalance" }));
-    expect(dialog.getByRole("link", { name: "View project source on GitHub" })).toHaveAttribute(
+  test("links WildBalance directly to its case study", () => {
+    expect(screen.getByRole("link", { name: "WildBalance" })).toHaveAttribute(
       "href",
-      "https://github.com/AngelWiebe/wildbalance",
+      "/projects/wildbalance/",
     );
   });
 
   test.each([
     ["DLR Consulting Ltd.", "https://dlrconsulting.ca/", "https://github.com/AngelWiebe/dlr-consulting"],
     ["True Depth Capital", "https://angelwiebe.github.io/true-depth-capital/", "https://github.com/AngelWiebe/true-depth-capital"],
-    ["Charmed Code", "https://charmedcode.ca/", "https://github.com/AngelWiebe/charmed-code"],
   ])("links %s to its live website and source", async (name, url, source) => {
     const user = userEvent.setup();
     const projects = within(screen.getByRole("region", { name: "Selected work" }));

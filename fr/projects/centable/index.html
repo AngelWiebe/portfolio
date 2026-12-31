@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="/theme-preference.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Centable | Application de budget personnel | Angel Wiebe</title>
+    <meta name="description" content="Centable planifie les dépenses selon les dates de rentrée d’argent et conserve les données localement dans SQLite." />
+    <link rel="canonical" href="https://angelwiebe.ca/fr/projects/centable/" />
+    <link rel="alternate" hreflang="en" href="https://angelwiebe.ca/projects/centable/" />
+    <link rel="alternate" hreflang="fr" href="https://angelwiebe.ca/fr/projects/centable/" />
+    <link rel="alternate" hreflang="x-default" href="https://angelwiebe.ca/projects/centable/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://angelwiebe.ca/fr/projects/centable/" />
+    <meta property="og:title" content="Centable | Application de budget personnel | Angel Wiebe" />
+    <meta property="og:description" content="Centable planifie les dépenses selon les dates de rentrée d’argent et conserve les données localement dans SQLite." />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:locale:alternate" content="en_CA" />
+    <meta property="og:image" content="https://angelwiebe.ca/icon.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <script type="module" src="/src/project-page.tsx"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+    <div id="project-header" data-project-slug="centable">
+      <header class="site-header">
+        <div class="header-inner page-width">
+          <a href="/fr/" class="wordmark"><span class="monogram" aria-hidden="true">AW</span> Angel Wiebe</a>
+          <nav class="site-nav" aria-label="Navigation du projet"><a href="/projects/centable/" lang="en" hreflang="en">English</a></nav>
+        </div>
+      </header>
+    </div>
+    <main id="main" class="case-study" tabindex="-1">
+      <article class="page-width case-study-content">
+        <div class="hero-copy case-study-intro">
+          <a href="/fr/#work">Retour aux projets</a>
+          <p class="entry-date">2026</p>
+          <h1>Centable</h1>
+          <p>Centable planifie les dépenses selon les dates de rentrée d’argent et conserve les données localement dans SQLite.</p>
+          <div class="case-study-links">
+            <a class="button button-outline" href="https://github.com/AngelWiebe/centable" aria-label="Code source sur GitHub" title="Code source sur GitHub">
+              <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><use href="/project-link-icons.svg#github" /></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project case-study-details">
+          <h2>Mon rôle</h2>
+          <p>J’ai conçu et développé Centable de bout en bout, des règles de budgétisation et du stockage local jusqu’à l’interface.</p>
+          <h2>Planifier entre deux paies</h2>
+          <p>Un budget mensuel peut sembler équilibré même si une facture arrive avant la prochaine paie. J’ai conçu Centable pour répondre à une question plus immédiate : quelle rentrée d’argent peut couvrir la facture, et combien restera-t-il?</p>
+          <h2>Choix technique</h2>
+          <p>J’ai associé chaque budget à une rentrée d’argent. L’application essaie d’abord la rentrée admissible la plus récente, puis les budgets précédents si elle ne peut pas couvrir la dépense en entier. Elle signale les dépenses qui restent non couvertes.</p>
+          <p>Par exemple, si une facture est due le 18 et que la paie du 15 ne suffit pas, Centable vérifie si un budget antérieur peut couvrir la facture en entier. Si aucun ne le peut, la facture reste visible dans les prévisions comme dépense non couverte.</p>
+          <p>J’ai séparé les échéanciers récurrents des transactions individuelles. Un montant modifié, un statut de paiement ou un transfert vers un autre budget est conservé au recalcul sans modifier l’échéancier.</p>
+          <h2>Résultat</h2>
+          <p>L’application prend en charge les transactions ponctuelles et récurrentes, les transferts manuels et les rapports de dépenses. Les données budgétaires sont stockées localement dans SQLite. Centable cible iOS, Android et le Web.</p>
+          <h2>Technologies</h2>
+          <p>React Native · Expo · TypeScript · Expo Router · Zustand · Expo SQLite · Jest</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

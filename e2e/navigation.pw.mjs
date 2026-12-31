@@ -13,9 +13,9 @@ test("keyboard users can skip the header and tab between projects", async ({ pag
   await expect(page.getByRole("main")).toBeFocused();
 
   const work = page.getByRole("region", { name: "Selected work" });
-  await work.getByRole("button", { name: "WildBalance" }).focus();
+  await work.getByRole("link", { name: "WildBalance" }).focus();
   await page.keyboard.press(navigationKey);
-  await expect(work.getByRole("button", { name: "Charmed Code" })).toBeFocused();
+  await expect(work.getByRole("link", { name: "Charmed Code" })).toBeFocused();
 });
 
 test("keeps navigation and project dialogs usable with reduced motion", async ({ page }) => {
@@ -198,7 +198,7 @@ test("follows the system theme and remembers an override across language pages",
   await expect(frenchToggle).toHaveAttribute("aria-pressed", "true");
   await expect(root).toHaveCSS("background-color", "rgb(21, 16, 30)");
 
-  await page.getByRole("button", { name: "WildBalance", exact: true }).click();
+  await page.getByRole("button", { name: "DLR Consulting Ltd.", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCSS("background-color", "rgb(34, 26, 48)");
   await page.keyboard.press("Escape");
 

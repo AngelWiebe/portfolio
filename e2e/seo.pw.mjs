@@ -22,11 +22,11 @@ test("serves portfolio content and search metadata without JavaScript", async ({
   );
   await expect(page.getByRole("link", { name: "WildBalance" })).toHaveAttribute(
     "href",
-    "https://github.com/AngelWiebe/wildbalance",
+    "/projects/wildbalance/",
   );
   await expect(page.getByRole("link", { name: "Charmed Code" })).toHaveAttribute(
     "href",
-    "https://charmedcode.ca/",
+    "/projects/charmed-code/",
   );
 
   const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
@@ -117,4 +117,25 @@ test("keeps localized search and social metadata consistent with each page", asy
     });
   }
   expect(descriptions[0]).not.toBe(descriptions[1]);
+});
+
+test("serves both language versions of each project as directly accessible HTML", async ({ page, request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+
+  for (const [slug, name] of [["centable", "Centable"], ["charmed-code", "Charmed Code"], ["wildbalance", "WildBalance"]]) {
+    const english = `/projects/${slug}/`;
+    const french = `/fr/projects/${slug}/`;
+    for (const [path, lang, alternate] of [[english, "en", french], [french, "fr", english]]) {
+      const response = await page.goto(path);
+      expect(response.status()).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+      const url = new URL(path, canonical).href;
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", url);
+      await expect(page.locator(`head link[hreflang="${lang === "en" ? "fr" : "en"}"]`))
+        .toHaveAttribute("href", new URL(alternate, canonical).href);
+      expect(sitemap).toContain(`<loc>${url}</loc>`);
+    }
+  }
 });

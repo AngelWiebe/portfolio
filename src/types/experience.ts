@@ -10,6 +10,7 @@ export default interface ExperienceEntry {
   preview: string | null;
   preview_description?: string;
   featured_image?: string;
+  project_slug?: string;
   summary?: string;
   resume?: {
     title?: string;

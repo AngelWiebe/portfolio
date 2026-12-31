@@ -10,9 +10,11 @@ import frPdf from "../assets/ResumeFR.pdf";
 
 const minimumContentHeight = 120;
 
-const Header = () => {
+const Header = ({ projectSlug }: { projectSlug?: string }) => {
   const { t, i18n } = useTranslation();
   const language = i18n.resolvedLanguage;
+  const home = projectSlug ? (language === "fr" ? "/fr/" : "/") : "";
+  const projectPath = projectSlug ? `projects/${projectSlug}/` : "";
   const header = useRef<HTMLElement>(null);
   const systemDark = useMediaQuery("(prefers-color-scheme: dark)");
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
@@ -58,16 +60,16 @@ const Header = () => {
   return (
     <header ref={header} className="site-header">
       <div className="header-inner page-width">
-        <a href="#" className="wordmark">
+        <a href={`${home}#`} className="wordmark">
           <span className="monogram" aria-hidden="true">AW</span>
           {t("description.name")}
         </a>
 
         <nav className="site-nav" aria-label={t("portfolio.navigation")}>
-          <a href="#work">{t("portfolio.nav_work")}</a>
-          <a href="#experience">{t("experience")}</a>
-          <a href="#contributions">{t("contributions.nav")}</a>
-          <a href="#contact">{t("portfolio.contact")}</a>
+          <a href={`${home}#work`}>{t("portfolio.nav_work")}</a>
+          <a href={`${home}#experience`}>{t("experience")}</a>
+          <a href={`${home}#contributions`}>{t("contributions.nav")}</a>
+          <a href={`${home}#contact`}>{t("portfolio.contact")}</a>
         </nav>
 
         <div className="header-actions">
@@ -75,7 +77,7 @@ const Header = () => {
             {(["en", "fr"] as const).map((code) => (
               <a
                 key={code}
-                href={code === "en" ? "/" : "/fr/"}
+                href={`${code === "en" ? "/" : "/fr/"}${projectPath}`}
                 hrefLang={code}
                 aria-label={t(code === "en" ? "aria.switch_english" : "aria.switch_french")}
                 aria-current={language === code ? "page" : undefined}

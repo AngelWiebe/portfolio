@@ -9,12 +9,13 @@ import charmedStill from "./assets/project-stills/charmed-code.jpg";
 import wildBalanceStill from "./assets/project-stills/wildbalance.jpg";
 
 const projectLinks = {
-  wildBalance: { git_link: "https://github.com/AngelWiebe/wildbalance" },
+  wildBalance: { project_slug: "wildbalance", git_link: "https://github.com/AngelWiebe/wildbalance" },
   trueDepth: {
     git_link: "https://github.com/AngelWiebe/true-depth-capital",
     site: "https://angelwiebe.github.io/true-depth-capital/",
   },
   charmedCode: {
+    project_slug: "charmed-code",
     git_link: "https://github.com/AngelWiebe/charmed-code",
     site: "https://charmedcode.ca/",
   },
@@ -84,6 +85,7 @@ i18n
             render_issue: "Open issue #73",
             render_pr: "Open pull request #116",
           },
+          case_study: "Case study",
           experience: "Experience",
           video_description: "Video description:",
           close_project: "Close",
@@ -137,6 +139,7 @@ i18n
             {
               type: "project",
               title: "Centable",
+              project_slug: "centable",
               timeline: "2026",
               summary: "A personal budgeting app that builds budgets around when income arrives.",
               tech_stack: "React Native, Expo, TypeScript, Expo Router, Zustand, Expo SQLite, Jest",
@@ -412,6 +415,7 @@ i18n
             render_issue: "Ticket ouvert nº 73",
             render_pr: "Demande de fusion ouverte nº 116",
           },
+          case_study: "Étude de cas",
           experience: "Expérience",
           video_description: "Description de la vidéo :",
           close_project: "Fermer",
@@ -465,6 +469,7 @@ i18n
             {
               type: "project",
               title: "Centable",
+              project_slug: "centable",
               timeline: "2026",
               summary: "Une application de finances personnelles qui établit des budgets selon les dates de rentrée d’argent.",
               tech_stack: "React Native, Expo, TypeScript, Expo Router, Zustand, Expo SQLite, Jest",

@@ -1,4 +1,5 @@
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
+import StarBorderIcon from "@mui/icons-material/StarBorder";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -10,8 +11,9 @@ interface ExperienceProps {
 }
 
 const Experience = ({ experience, onClick }: ExperienceProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const titleId = useId();
+  const badgeId = experience.project_slug ? `${titleId}-case-study` : undefined;
   const techStack = experience.resume?.technicalEnvironment ?? experience.tech_stack;
   const isJob = experience.type === "job";
   const isFeatured = Boolean(experience.featured_image);
@@ -28,6 +30,12 @@ const Experience = ({ experience, onClick }: ExperienceProps) => {
       <div className="entry-content">
         <p className="entry-date" data-testid="timeline">{experience.timeline}</p>
         <Heading id={titleId}>{experience.title}</Heading>
+        {badgeId && (
+          <span id={badgeId} className="case-study-badge">
+            <StarBorderIcon fontSize="inherit" aria-hidden="true" />
+            {t("case_study")}
+          </span>
+        )}
         {experience.company && <p className="entry-company" data-testid="company">{experience.company}</p>}
         <p className="entry-summary">{experience.summary ?? experience.details.split(". ")[0].replace(/\.?$/, ".")}</p>
         {techStack && (
@@ -40,15 +48,24 @@ const Experience = ({ experience, onClick }: ExperienceProps) => {
           <ArrowOutwardIcon fontSize="inherit" />
         </span>
       </div>
-      <button
-        className="entry-button"
-        type="button"
-        aria-labelledby={titleId}
-        onClick={(event) => {
-          event.currentTarget.focus({ preventScroll: true });
-          onClick();
-        }}
-      />
+      {experience.project_slug ? (
+        <a
+          className="entry-button"
+          href={`${i18n.resolvedLanguage === "fr" ? "/fr" : ""}/projects/${experience.project_slug}/`}
+          aria-labelledby={titleId}
+          aria-describedby={badgeId}
+        />
+      ) : (
+        <button
+          className="entry-button"
+          type="button"
+          aria-labelledby={titleId}
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true });
+            onClick();
+          }}
+        />
+      )}
     </article>
   );
 };

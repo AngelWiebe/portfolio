@@ -150,3 +150,25 @@ test("shows the original French résumé extract in the mobile work dialog", asy
   await dialog.getByRole("button", { name: "Fermer" }).click();
   await expect(contractor.getByRole("button")).toBeFocused();
 });
+
+test("opens localized project pages from the portfolio cards", async ({ page }) => {
+  for (const [home, badge] of [["/", "Case study"], ["/fr/", "Étude de cas"]]) {
+    for (const [name, slug] of [["Centable", "centable"], ["Charmed Code", "charmed-code"], ["WildBalance", "wildbalance"]]) {
+      await page.goto(home);
+      const card = page.getByRole("link", { name, exact: true });
+      await expect(page.getByText(badge, { exact: true })).toHaveCount(3);
+      await expect(card).toHaveAccessibleDescription(badge);
+      await card.click();
+      await expect(page).toHaveURL(`${home}projects/${slug}/`);
+      await expect(page.getByRole("heading", { name, level: 1 })).toBeVisible();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      const titleBox = page.locator(".case-study-intro");
+      await expect(titleBox.getByRole("link", { name: /GitHub/ }))
+        .toHaveAttribute("href", `https://github.com/AngelWiebe/${slug}`);
+      if (slug === "charmed-code") {
+        await expect(titleBox.getByRole("link", { name: /(?:Visit|Visiter) Charmed Code/ }))
+          .toHaveAttribute("href", "https://charmedcode.ca/");
+      }
+    }
+  }
+});

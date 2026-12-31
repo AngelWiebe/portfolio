@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="/theme-preference.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Centable | Personal budgeting app | Angel Wiebe</title>
+    <meta name="description" content="Centable plans expenses around income dates and keeps budget data locally in SQLite." />
+    <link rel="canonical" href="https://angelwiebe.ca/projects/centable/" />
+    <link rel="alternate" hreflang="en" href="https://angelwiebe.ca/projects/centable/" />
+    <link rel="alternate" hreflang="fr" href="https://angelwiebe.ca/fr/projects/centable/" />
+    <link rel="alternate" hreflang="x-default" href="https://angelwiebe.ca/projects/centable/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://angelwiebe.ca/projects/centable/" />
+    <meta property="og:title" content="Centable | Personal budgeting app | Angel Wiebe" />
+    <meta property="og:description" content="Centable plans expenses around income dates and keeps budget data locally in SQLite." />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:locale:alternate" content="fr_CA" />
+    <meta property="og:image" content="https://angelwiebe.ca/icon.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <script type="module" src="/src/project-page.tsx"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div id="project-header" data-project-slug="centable">
+      <header class="site-header">
+        <div class="header-inner page-width">
+          <a href="/" class="wordmark"><span class="monogram" aria-hidden="true">AW</span> Angel Wiebe</a>
+          <nav class="site-nav" aria-label="Project navigation"><a href="/fr/projects/centable/" lang="fr" hreflang="fr">Français</a></nav>
+        </div>
+      </header>
+    </div>
+    <main id="main" class="case-study" tabindex="-1">
+      <article class="page-width case-study-content">
+        <div class="hero-copy case-study-intro">
+          <a href="/#work">Back to projects</a>
+          <p class="entry-date">2026</p>
+          <h1>Centable</h1>
+          <p>Centable plans expenses around income dates and keeps budget data locally in SQLite.</p>
+          <div class="case-study-links">
+            <a class="button button-outline" href="https://github.com/AngelWiebe/centable" aria-label="Source on GitHub" title="Source on GitHub">
+              <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><use href="/project-link-icons.svg#github" /></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project case-study-details">
+          <h2>My role</h2>
+          <p>I designed and built Centable end to end, from the budgeting rules and local data storage to the app interface.</p>
+          <h2>Planning between paydays</h2>
+          <p>A monthly total can look fine even when a bill comes due before the next payday. I designed Centable to answer a more immediate question: which payment can cover this bill, and how much will be left?</p>
+          <h2>Technical decision</h2>
+          <p>I built budgets around individual income payments. The allocator starts with the most recent eligible payment and tries earlier budgets if it cannot cover the full expense. Expenses that still cannot be funded are flagged.</p>
+          <p>For example, if a bill comes due on the 18th and the payment on the 15th cannot cover it, Centable checks earlier budgets for enough money to cover the full bill. If none can, it shows the bill as unfunded so it stays visible in the forecast.</p>
+          <p>I kept recurring schedules separate from individual transactions. Changing the amount of one bill, marking it paid, or moving it to another budget survives a forecast refresh without changing the recurring schedule.</p>
+          <h2>What I built</h2>
+          <p>The app supports one-time and recurring transactions, manual transfers, and spending reports, with budget data stored locally in SQLite. Centable targets iOS, Android, and the web.</p>
+          <h2>Tech stack</h2>
+          <p>React Native · Expo · TypeScript · Expo Router · Zustand · Expo SQLite · Jest</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
